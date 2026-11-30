@@ -4039,8 +4039,13 @@ class Mt5Backend:
         term = mt5.terminal_info()
         if term is not None and not getattr(term, "connected", True):
             # MT5 coupé du serveur du broker (redémarrage du week-end, coupure réseau…) : les positions ne bougent plus.
-            # On le signale : après quelques secondes l'agent s'arrête et l'application le relance, ce qui reconnecte MT5.
-            raise RuntimeError("MT5 n'est plus connecté au serveur du broker.")
+            # On laisse 90 s à MT5 pour se reconnecter seul ; sinon l'agent s'arrête et l'application le relance.
+            import time as _t
+            self._disc = getattr(self, "_disc", None) or _t.time()
+            if _t.time() - self._disc > 90:
+                raise RuntimeError("MT5 n'est plus connecté au serveur du broker.")
+        else:
+            self._disc = None
         pos = []
         for p_ in mt5.positions_get() or []:
             m = self._meta(p_.symbol)

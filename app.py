@@ -262,14 +262,15 @@ class HiddenTerminal:
             return True
 
         callback = proto(hide)
-        tick = 0
+        import time
+        t0, last = time.time(), 0.0
         while not self._stop.is_set():
-            if tick % 5 == 0:  # liste des processus rafraîchie toutes les 100 ms
-                pids = _private_terminal_pids()
+            warm = time.time() - t0 < 40  # MT5 ouvre ses fenêtres au démarrage : surveillance serrée
+            if time.time() - last >= (0.1 if warm else 5.0):
+                pids, last = _private_terminal_pids(), time.time()
             if pids:
                 user32.EnumWindows(callback, 0)
-            tick += 1
-            self._stop.wait(0.02)
+            self._stop.wait(0.02 if warm else 0.5)
 
     def __exit__(self, *exc):
         if os.name == "nt":
@@ -374,11 +375,29 @@ def closed_trades(deals, orders=None):
     return trades
 
 
+MT5_LOG_FILE = os.path.join(DATA_DIR, "mt5-journal.log")
+
+
+def mt5_log(msg):
+    """Journal des connexions MT5 (fichier mt5-journal.log) : sert à comprendre une connexion lente ou ratée."""
+    try:
+        if os.path.exists(MT5_LOG_FILE) and os.path.getsize(MT5_LOG_FILE) > 512 * 1024:
+            os.replace(MT5_LOG_FILE, MT5_LOG_FILE + ".1")
+        with open(MT5_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(dt.datetime.now().strftime("%d/%m %H:%M:%S ") + msg + "\n")
+    except Exception:
+        pass
+
+
 def _connect(acc, password, exe):
     """Démarre la connexion MT5 sur le terminal privé (déjà lancé) et renvoie account_info."""
+    import time
     login = int(acc["login"])
+    t0 = time.time()
+    mt5_log(f"{login} : démarrage de MT5 ({exe}) serveur {acc['server']}")
     ok = mt5.initialize(path=exe, portable=True, login=login, password=password,
                         server=acc["server"], timeout=90000)
+    mt5_log(f"{login} : initialize -> {ok} en {time.time() - t0:.1f} s {'' if ok else mt5.last_error()}")
     if not ok:
         code, msg = mt5.last_error()
         mt5.shutdown()
@@ -532,14 +551,23 @@ def fetch_mt5(acc, password):
             "uniquement sur Windows avec le terminal MetaTrader 5 installé."
         )
     _start_mt5_threads()
+    t0 = time.time()
+    mt5_log(f"{acc.get('login')} : lecture demandée")
     with mt5_lock:
+        mt5_log(f"{acc.get('login')} : accès MT5 obtenu après {time.time() - t0:.1f} s d'attente")
         try:
             info = SESSION.ensure(acc, password)
         except OSError as e:
+            mt5_log(f"{acc.get('login')} : erreur terminal {e}")
             raise RuntimeError(f"Impossible de préparer le terminal MT5 de l'application : {e}")
+        except Exception as e:
+            mt5_log(f"{acc.get('login')} : erreur {e}")
+            raise
+        mt5_log(f"{acc.get('login')} : connecté en {time.time() - t0:.1f} s, lecture de l'historique")
         deals = wait_for_full_history(info)
         orders = _history_orders()
         SESSION.used = time.time()
+        mt5_log(f"{acc.get('login')} : terminé en {time.time() - t0:.1f} s ({len(deals)} opérations)")
     return build_account_data(info, deals, orders)
 
 

@@ -1,5 +1,191 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASTRA Dashboard</title><meta name="robots" content="noindex"><link rel="canonical" href="https://astracapital.app/"><meta http-equiv="refresh" content="0; url=https://astracapital.app/">
-<script>location.replace("https://astracapital.app/" + location.hash)</script>
-<style>body{margin:0;background:#080b12;color:#eef1f6;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#e2ab66}</style></head>
-<body><p>Le site a déménagé : <a href="https://astracapital.app/">https://astracapital.app/</a></p></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA Dashboard · Le dashboard des traders MetaTrader 5</title>
+<meta name="description" content="ASTRA Dashboard : capital en direct, statistiques personnalisables, journal de trading automatique, rapport PDF mensuel, calendrier économique et cartes de résultats à partager. Pour tous tes comptes MetaTrader 5 : prop firms (FTMO…) et brokers en fonds propres.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+<meta property="og:title" content="ASTRA Dashboard · Le dashboard des traders MetaTrader 5">
+<meta property="og:description" content="Tous tes comptes MT5 (prop firm ou fonds propres), tes stats, ton journal et ton rapport PDF au même endroit. Essai gratuit 7 jours.">
+<meta property="og:image" content="img/dashboard.webp?v=2">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo-emblem.png" alt=""><div>ASTRA <span>CAPITAL</span></div></a>
+  <nav onclick="document.body.classList.remove('menu-open')"><a href="#fonctions">Fonctions</a><a href="#tarifs">Tarifs</a><a href="#demarrer">Démarrer</a><a href="#faq">FAQ</a></nav>
+  <a class="btn primary" href="#offre-essai" data-essai>Essai gratuit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <h1>Le dashboard de tous tes <span class="gold">comptes de trading</span>.</h1>
+  <p class="lead">Ton capital en direct, des statistiques personnalisables, un journal de trading qui se remplit tout seul, ton rapport mensuel en PDF en un clic et le calendrier économique. Tous tes comptes MetaTrader 5, prop firm ou fonds propres, au même endroit.</p>
+  <div class="ctas"><a class="btn primary" href="#offre-essai" data-essai>Essai gratuit 7 jours</a><a class="btn" href="#tarifs">Voir les offres</a></div>
+  <div class="sec-head hero-fonctions" id="fonctions" style="scroll-margin-top:80px"><div class="kicker">Fonctions</div><h2>Tout ce qu'il faut pour <span class="gold">piloter tes comptes</span></h2>
+    <p>Connecte ton compte MetaTrader 5 : l'app lit ton capital et tout ton historique, sans aucune saisie.</p></div>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/dashboard.webp?v=2" alt="Tableau de bord ASTRA : capital en direct, trades en cours et statistiques" width="1600" height="1871"></div>
+  <div class="demo">Capture réelle de l'application · données de démonstration</div>
+</div></div>
+
+<section id="fonctions-liste"><div class="wrap">
+  <div class="feat">
+    <div class="txt"><div class="num">01 · CAPITAL</div><h3>Ton <span class="gold">capital en direct</span>, et son évolution jour après jour</h3>
+      <p>Le capital de chaque compte, le résultat du mois en euros et en %, et la courbe d'évolution que tu peux zoomer sur la période de ton choix.</p>
+      <ul><li>Capital (équité) mis à jour à la seconde</li><li>Courbe de capital : 1 semaine, 1 mois, 1 an ou tout l'historique</li><li>Calendrier des jours gagnants et perdants</li><li>Affichage en EUR, USD, CHF, JPY ou AUD</li></ul></div>
+    <div class="vis"><div class="frame"><img src="img/capital.webp?v=2" alt="Capital en direct" loading="lazy"></div><div class="frame"><img src="img/courbe.webp?v=2" alt="Courbe d'évolution du capital" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt"><div class="num">02 · STATISTIQUES</div><h3>Des statistiques <span class="gold">100 % personnalisables</span></h3>
+      <p>Choisis les statistiques que tu veux suivre, range-les dans l'ordre que tu veux, et analyse un mois précis ou tout l'historique du compte.</p>
+      <ul><li>Taux de réussite, profit factor, drawdown max, meilleur et pire jour…</li><li>Résultat en R, calculé avec ton propre risque par trade</li><li>Ajout, retrait et déplacement des statistiques en un geste</li></ul></div>
+    <div class="vis"><div class="frame"><img src="img/stats.webp?v=2" alt="Statistiques du compte" loading="lazy"></div><div class="over"><img src="img/stats-perso.webp?v=2" alt="Personnalisation des statistiques" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt"><div class="num">03 · CALENDRIER ÉCONOMIQUE</div><h3>Les annonces qui font <span class="gold">bouger le marché</span></h3>
+      <p>Le calendrier économique est intégré au dashboard : NFP, CPI, décisions de la Fed et de la BCE… avec les prévisions et les chiffres précédents.</p>
+      <ul><li>Filtre par importance (1, 2 ou 3 étoiles) et par zone</li><li>Heures dans ton fuseau horaire</li><li>Actualités économiques par thème : US, Europe, Asie, crypto</li></ul></div>
+    <div class="vis"><div class="frame"><img src="img/calendrier.webp?v=2" alt="Calendrier économique" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat rev">
+    <div class="txt"><div class="num">04 · JOURNAL + RAPPORT PDF</div><h3>Ton journal se remplit seul. Ton <span class="gold">rapport mensuel en un clic</span>.</h3>
+      <p>Chaque trade est enregistré automatiquement avec tous ses détails. En fin de mois, un clic suffit pour obtenir ton bilan complet en PDF.</p>
+      <ul><li>Date, symbole, sens, volume, frais, résultat en € , en % et en R</li><li>Filtres par mois, trades gagnants ou perdants</li><li>Rapport PDF : synthèse, courbe et liste de tous les trades <b class="gold">· offre Pro</b></li></ul></div>
+    <div class="vis"><div class="frame"><img src="img/journal.webp?v=2" alt="Journal de trading" loading="lazy"></div><div class="over paper"><img src="img/rapport.webp" alt="Rapport mensuel PDF" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="txt"><div class="num">05 · CARTES DE RÉSULTATS</div><h3>Tes résultats, <span class="gold">prêts à partager</span> sur les réseaux</h3>
+      <p>Génère une image soignée de ton jour, de ta semaine ou de ton mois, prête à poster sur TikTok, Instagram ou dans ton groupe.<span class="tag-pro">PRO</span></p>
+      <ul><li>Formats post, story et carré</li><li>Affichage en montant, en % ou en R</li><li>Ton pseudo et un QR code vers la preuve de tes trades</li></ul></div>
+    <div class="vis cards"><img class="c1" src="img/carte-story.webp" alt="Carte de résultats en story" loading="lazy"><img class="c2" src="img/carte-post.webp" alt="Carte de résultats du mois" loading="lazy"><img class="c3" src="img/carte-carre.webp" alt="Carte de résultats carrée" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Et aussi</div><h2>Les petits plus qui <span class="gold">changent tout</span></h2></div>
+  <div class="more">
+    <div><i>●</i><b>Suivi en direct <span class="tag-pro">PRO</span></b><span>Tes positions ouvertes et leur résultat, mis à jour chaque seconde.</span></div>
+    <div><i>↗</i><b>Marchés en temps réel</b><span>Dow Jones, Nasdaq, DAX, or, pétrole, forex, crypto : les cours de ton broker.</span></div>
+    <div><i>▦</i><b>Graphiques TradingView</b><span>Jusqu'à 4 graphiques dans ton tableau de bord, avec ton compte TradingView.</span></div>
+    <div><i>?</i><b>Assistant d'aide</b><span>Pose ta question, il t'explique comment utiliser chaque fonction.</span></div>
+    <div><i>⇄</i><b>Plusieurs comptes</b><span>Passe d'un compte à l'autre ou vois-les tous ensemble.<span class="tag-pro">PRO</span></span></div>
+    <div><i>◐</i><b>Mode discret</b><span>Masque tes numéros de compte pour tes vidéos et tes captures.</span></div>
+  </div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Tarifs</div><h2>Commence <span class="gold">gratuitement</span>, choisis ensuite</h2><p>7 jours d'essai sans carte bancaire. Abonnement sans engagement, résiliable à tout moment.</p></div>
+  <div class="billing"><div class="seg" id="billing"><button type="button" data-v="month" class="on">Mensuel</button><button type="button" data-v="year">Annuel <span class="save">−20 %</span></button></div></div>
+  <div class="plans" id="plans"></div>
+  <div class="trust"><span><b>Sans engagement</b> · résiliable à tout moment</span><span><b>Paiement sécurisé</b> par Creem</span><span><b>Prix TTC</b> · TVA incluse</span></div>
+</div></section>
+
+<section id="demarrer"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Démarrer</div><h2>Prêt en <span class="gold">3 minutes</span></h2></div>
+  <div class="steps">
+    <div><b>Télécharge l'app pour Windows</b><span>Application gratuite pour Windows 10 et 11. MetaTrader 5 doit être installé sur le PC. Sur Mac : via Parallels ou un VPS Windows.</span></div>
+    <div><b>Connecte ton compte</b><span>Numéro de compte, serveur et mot de passe investisseur (lecture seule) : l'app ne passe jamais d'ordre.</span></div>
+    <div><b>Profite de l'essai</b><span>7 jours gratuits, puis choisis l'offre Essentiel ou Pro. Ta clé arrive par e-mail.</span></div>
+  </div>
+  <div class="dl">
+    <div><h3>ASTRA Dashboard pour <span class="gold">Windows</span></h3><p>Un seul fichier à lancer : l'installation se fait en quelques secondes et crée un raccourci sur le bureau. Les mises à jour s'installent ensuite toutes seules.</p><p style="font-size:13px;opacity:.75;margin-top:8px">Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ».</p></div>
+    <a class="btn primary" href="https://github.com/astracapital369-ops/astra-app/releases/latest/download/ASTRA-Dashboard-Setup.exe"><svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 3.5h9.5V11H2zM12.5 3.5H22V11h-9.5zM2 12h9.5v8.5H2zM12.5 12H22v8.5h-9.5z"/></svg>Télécharger pour Windows</a>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="kicker">FAQ</div><h2>Questions <span class="gold">fréquentes</span></h2></div>
+  <div class="faq">
+    <details><summary>Avec quelles prop firms et quels brokers ça marche ?</summary><p>Avec tous les comptes MetaTrader 5, quel que soit le fournisseur : les prop firms (FTMO, FundedNext, The5ers…) comme les comptes en fonds propres chez un broker (IC Markets, Pepperstone…), en réel ou en démo. Il suffit du numéro de compte, du nom exact du serveur et du mot de passe investisseur. Les comptes sur d'autres plateformes (MetaTrader 4, cTrader, TradeLocker, DXtrade…) ne sont pas encore pris en charge.</p></details>
+    <details><summary>Mes identifiants sont-ils en sécurité ?</summary><p>Oui. Tout reste sur ton PC : les mots de passe mémorisés sont rangés dans le Gestionnaire d'identification de Windows et ne sont envoyés à aucun serveur. Le mot de passe investisseur suffit, il ne permet que la lecture.</p></details>
+    <details><summary>L'app peut-elle passer des ordres ?</summary><p>Non. ASTRA Dashboard lit seulement ton capital et ton historique pour les analyser. Elle ne passe, ne modifie et ne ferme jamais aucune position.</p></details>
+    <details><summary>Ça fonctionne sur Mac ou sur téléphone ?</summary><p>L'application fonctionne sur Windows 10 et 11, avec MetaTrader 5 installé : la connexion de MetaTrader 5 aux applications n'existe que sur Windows. Sur Mac, tu peux l'utiliser avec Windows installé via Parallels Desktop, ou sur un VPS Windows (celui où tourne souvent déjà ton MT5), en bureau à distance.</p></details>
+    <details><summary>Comment se passe l'essai gratuit ?</summary><p>Tu installes l'app et tu cliques sur « Commencer l'essai gratuit » : 7 jours d'accès, sans carte bancaire. À la fin de l'essai, tu choisis une offre pour continuer.</p></details>
+    <details><summary>Quelle différence entre Essentiel et Pro ?</summary><p>Essentiel permet de connecter 1 compte (et d'en ajouter d'autres pour 5,99 € par mois chacun) et comprend la vue « tous les comptes », le suivi en direct des positions, le rapport PDF mensuel et les cartes de résultats à partager. Pro ajoute jusqu'à 50 comptes et le copieur de trades entre tes comptes.</p></details>
+    <details><summary>Comment annuler mon abonnement ?</summary><p>En un clic depuis l'app : page Tarification → « Gérer / annuler mon abonnement ». Ton espace client Creem s'ouvre et tu peux y résilier ou changer de carte. Tu peux aussi utiliser le lien « gérer mon abonnement » de l'e-mail de paiement envoyé par Creem, ou nous écrire. Sans engagement.</p></details>
+    <details><summary>Je peux l'utiliser sur plusieurs PC ?</summary><p>Oui, ta clé fonctionne sur 2 PC. Tu peux aussi la retirer d'un PC pour l'utiliser sur un autre.</p></details>
+  </div>
+</div></section>
+
+<section class="community" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:0"><div class="kicker">Communauté</div><h2>Rejoins la <span class="gold">communauté ASTRA</span></h2><p>Pose tes questions, partage tes résultats et échange avec d'autres traders.</p></div>
+  <div class="row">
+    <a class="btn primary" href="https://discord.gg/YSep3qMT9" target="_blank" rel="noopener"><img src="img/discord-dark.png" alt="">Rejoindre la communauté</a>
+    <a class="btn" href="https://www.tiktok.com/@astracapital1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#c48a45" aria-hidden="true" style="flex:none"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>Suis-moi sur TikTok</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="#" style="margin:0 0 12px"><img src="img/logo-emblem.png" alt=""><div>ASTRA <span>CAPITAL</span></div></a>
+    Le dashboard des traders MetaTrader 5.<br>Contact : <a href="mailto:astracapital369@gmail.com" style="display:inline">astracapital369@gmail.com</a></div>
+  <div><b>Produit</b><a href="#fonctions">Fonctions</a><a href="#tarifs">Tarifs</a><a href="#demarrer" class="win-link"><svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 3.5h9.5V11H2zM12.5 3.5H22V11h-9.5zM2 12h9.5v8.5H2zM12.5 12H22v8.5h-9.5z"/></svg>Télécharger pour Windows</a><a href="#faq">FAQ</a></div>
+  <div><b>Informations légales</b><a href="conditions.html">Conditions générales de vente</a><a href="remboursement.html">Politique de remboursement</a><a href="confidentialite.html">Politique de confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
+  <div class="risk">ASTRA Dashboard est un outil d'analyse de tes comptes de trading. Il ne fournit aucun conseil en investissement. Le trading comporte un risque élevé de perte en capital. Les captures présentées utilisent des données de démonstration. FTMO, MetaTrader, TradingView et Windows sont des marques de leurs propriétaires respectifs ; ASTRA Dashboard n'est ni affilié ni approuvé par ces sociétés. © 2026 ASTRA CAPITAL.</div>
+</div></footer>
+
+<script>
+// Liens de paiement Creem : à remplir dès qu'ils sont créés
+const CHECKOUT = {
+  essentiel: { month: 'https://www.creem.io/payment/prod_J9E4RND5WxferOtBagLse', year: 'https://www.creem.io/payment/prod_75iJoLnVkW6P9oRJKezVY7' },
+  pro: { month: 'https://www.creem.io/payment/prod_Q6IVnV9x4c7YWEf84cjIg', year: 'https://www.creem.io/payment/prod_TW2zwHrN4UZRp6hHAtzPi' },
+};
+const PLANS = [
+  { id: 'essai', name: 'Essai gratuit', acc: 'Sans carte bancaire · 1 compte', month: ['0 €', 'pendant 7 jours'], bill: 'Puis choisis ton offre, sans obligation' },
+  { id: 'essentiel', name: 'Essentiel', acc: '1 compte · +5,99 €/mois par compte en plus', month: ['24,95 €', 'par mois'], year: ['20,00 €', 'par mois', '24,95 €', '239,95 €'] },
+  { id: 'pro', name: 'Pro', acc: "Jusqu'à 50 comptes connectés", badge: 'LE PLUS COMPLET', month: ['99,95 €', 'par mois'], year: ['80,00 €', 'par mois', '99,95 €', '959,95 €'] },
+];
+const FEATS = [
+  ['Comptes de trading connectés', '1', '1 (+5,99 €/compte)', "Jusqu'à 50"],
+  ['Vue « Tous les comptes » cumulée', 0, 1, 1],
+  ['Suivi en direct des positions', 0, 1, 1],
+  ['Rapport PDF mensuel', 0, 1, 1],
+  ['Cartes de résultats à partager', 0, 1, 1],
+  ['Copieur de trades entre tes comptes', 0, 0, 1],
+  ['Capital, courbe et calendrier des résultats', 1, 1, 1],
+  ['Statistiques personnalisables', 1, 1, 1],
+  ['Journal de trading automatique', 1, 1, 1],
+  ['Calendrier économique et actualités', 1, 1, 1],
+  ['Graphiques TradingView et cours des marchés', 1, 1, 1],
+  ['Mises à jour automatiques', 1, 1, 1],
+];
+let billing = 'month', sel = 'pro';
+function render() {
+  const box = document.getElementById('plans'); box.innerHTML = '';
+  PLANS.forEach((p, i) => {
+    const yr = billing === 'year' && p.year, pr = yr ? p.year : p.month;
+    const on = p.id === sel;
+    const c = document.createElement('div'); c.className = 'plan' + (on ? ' best' : ''); c.tabIndex = 0; c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', on);
+    if (p.id === 'essai') c.id = 'offre-essai';
+    c.onclick = e => { if (!e.target.closest('a') && sel !== p.id) { sel = p.id; render(); } };
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = p.id; render(); } };
+    let h = (p.badge ? `<div class="badge">${p.badge}</div>` : '') + `<h3>${p.name}</h3><div class="acc">${p.acc}</div>`;
+    h += `<div class="price">${yr ? `<s>${pr[2]}</s>` : ''}<b>${pr[0]}</b><span>${pr[1]}</span></div>`;
+    h += `<div class="bill">${yr ? `Facturé ${pr[3]} par an · <b>−20 %</b>` : p.bill || (p.year ? `Ou ${p.year[0]}/mois en annuel` : '')}</div><ul>`;
+    for (const f of FEATS) { const v = f[i + 1]; h += `<li class="${v ? '' : 'no'}">${f[0]}${typeof v === 'string' ? ` · <b style="color:var(--gold2)">${v}</b>` : ''}</li>`; }
+    h += '</ul>';
+    if (p.id === 'essai') h += `<a class="btn${on ? ' primary' : ''}" href="#demarrer">Commencer l'essai gratuit</a>`;
+    else { const url = CHECKOUT[p.id][billing]; h += url ? `<a class="btn${on ? ' primary' : ''}" href="${url}">S'abonner</a>` : `<a class="btn${on ? ' primary' : ''}" aria-disabled="true">Bientôt disponible</a>`; }
+    c.innerHTML = h; box.appendChild(c);
+  });
+}
+document.querySelectorAll('#billing button').forEach(b => b.onclick = () => {
+  billing = b.dataset.v; document.querySelectorAll('#billing button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+render();
+// « Essai gratuit » : va pile sur la carte de l'essai et la sélectionne
+document.querySelectorAll('[data-essai]').forEach(a => a.onclick = e => {
+  e.preventDefault(); sel = 'essai'; render();
+  document.getElementById('offre-essai').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>

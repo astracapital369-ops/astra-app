@@ -179,6 +179,13 @@ def private_terminal(acc):
     src_dir = os.path.dirname(src_exe)
     dest_dir = os.path.join(PRIVATE_TERMINALS_DIR, os.path.basename(src_dir) or "MT5")
     dest_exe = os.path.join(dest_dir, "terminal64.exe")
+    try:  # MT5 installé mis à jour depuis : la copie privée est périmée (MT5 voudrait se mettre à jour, connexion bloquée)
+        if os.path.isfile(dest_exe) and os.path.getsize(dest_exe) != os.path.getsize(src_exe):
+            mt5_log(f"copie privée de MT5 périmée : nouvelle copie depuis {src_dir}")
+            _kill_private_terminals()
+            shutil.rmtree(dest_dir, ignore_errors=True)
+    except OSError:
+        pass
     if not os.path.isfile(dest_exe):
         shutil.copytree(
             src_dir, dest_dir, dirs_exist_ok=True,
@@ -556,7 +563,21 @@ def fetch_mt5(acc, password):
     with mt5_lock:
         mt5_log(f"{acc.get('login')} : accès MT5 obtenu après {time.time() - t0:.1f} s d'attente")
         try:
-            info = SESSION.ensure(acc, password)
+            try:
+                info = SESSION.ensure(acc, password)
+            except RuntimeError as e:
+                if "-10005" not in str(e) and "-10003" not in str(e) and "IPC" not in str(e):
+                    raise
+                # MT5 ne répond pas (souvent une copie privée bloquée par une mise à jour) : on la refait et on réessaie
+                import shutil
+                mt5_log(f"{acc.get('login')} : {e} -> nouvelle copie privée de MT5 et nouvel essai")
+                SESSION._close_locked()
+                _kill_private_terminals()
+                try:
+                    shutil.rmtree(os.path.dirname(private_terminal(acc)), ignore_errors=True)
+                except Exception:
+                    pass
+                info = SESSION.ensure(acc, password)
         except OSError as e:
             mt5_log(f"{acc.get('login')} : erreur terminal {e}")
             raise RuntimeError(f"Impossible de préparer le terminal MT5 de l'application : {e}")
